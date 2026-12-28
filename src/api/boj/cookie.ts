@@ -6,7 +6,7 @@ export class Cookie {
 
   public static async getBOJSessionCookie(): Promise<Cookie> {
     return await Axios.get("https://www.acmicpc.net/").then(resp => {
-      let cookies: Array<Cookie> = resp.headers["set-cookie"]
+      let cookies: Array<Cookie> = (resp.headers["set-cookie"] ?? [])
         .map((x: string) => x.split(";")[0].split("="))
         .map((x: Array<string>) => new Cookie(x[0], x[1]));
 
